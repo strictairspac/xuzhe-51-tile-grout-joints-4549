@@ -12,6 +12,37 @@ function seams(raw: unknown, span: number): number[] | null {
     : [...new Set(values)].sort((a, b) => a - b)
 }
 
+function digest(text: string): string {
+  let hash = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0')
+}
+
+function canonical(values: Parameters): string {
+  const span = Number(values.span)
+  const entries = Object.keys(values).sort().map(key => {
+    const value = values[key]
+    if (key === 'seams') {
+      const positions = seams(value, Number.isFinite(span) ? span : Number.POSITIVE_INFINITY)
+      return [key, positions ? positions.map(label).join(',') : String(value ?? '').trim()]
+    }
+    return [key, typeof value === 'string' ? value.trim() : value]
+  })
+  return JSON.stringify(entries)
+}
+
+/** 同一轴线的同一组净跨、砖长与基层缝，在同一组参数下视为同一版结论。 */
+export function axisVersion(values: Parameters, parameters: Parameters): string {
+  return digest(canonical(values) + '|' + canonical(parameters))
+}
+
+export function findingFor(result: Result, id: string) {
+  return result.findings.find(finding => finding.id === id)
+}
+
 function bestEdge(width: number, tile: number, gap: number): number {
   if (width <= tile) return width
   const whole = Math.max(0, Math.ceil((width - 2 * tile - gap) / (tile + gap) - 1e-9))

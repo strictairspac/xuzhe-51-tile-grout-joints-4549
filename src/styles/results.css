@@ -36,3 +36,25 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+
+.axis-list, .receipt-list, .receipt-axes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.axis-list li { border: 1px solid var(--line); background: var(--bg); padding: 11px 13px; display: grid; gap: 6px; }
+.axis-list li[data-state=stale] { border-color: var(--warn); background: color-mix(in oklch, var(--warn) 8%, var(--panel)); }
+.axis-list li[data-state=signed] { border-left: 4px solid var(--good); padding-left: 10px; }
+.axis-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.axis-pick { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; cursor: pointer; }
+.axis-pick small { font-weight: 400; }
+.axis-size { margin: 0; font: 600 13px var(--code); color: var(--fg); }
+.axis-note, .receipt-note { margin: 0; font-size: 13px; }
+.axis-hold { margin: 0; font-size: 13px; color: var(--warn); }
+.sign-fields { display: grid; gap: 12px; margin-top: 16px; }
+.sign-fields .field { max-width: none; }
+.receipt { border: 1px solid var(--line); background: var(--bg); padding: 12px 14px; display: grid; gap: 8px; }
+.receipt[data-active=true] { border-left: 4px solid var(--accent); padding-left: 11px; }
+.receipt-axes li { display: grid; gap: 2px; font-size: 13px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.receipt-axes li span { font-weight: 600; }
+.receipt-verdict { font: 400 12px var(--code); color: var(--accent); }
+.receipt-axes li small { color: var(--muted); }
+.receipt-axes li small.axis-hold { color: var(--warn); }
+.small-button { min-height: 31px; padding-inline: 9px !important; font-size: 12px !important; }
+.feedback.notice { color: var(--good); }
